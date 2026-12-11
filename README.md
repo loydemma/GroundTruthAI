@@ -28,14 +28,28 @@ clearly labeled. It is a demonstration, never hidden.
 
 ## How accurate is the Judge?
 
-The app includes an accuracy page that scores the Judge against a hand-labeled set of claims and
-reports its precision, recall, and F1, so the Judge's own reliability is measurable rather than
-just asserted.
+The Judge is scored against a hand-labeled gold set of **55 claims about 9 support calls**, with
+"unsupported" as the class to catch. Every claim is a trap: reworded or implied truths, plausible
+fabrications, half-true claims, the wrong speaker, a changed number or date, the opposite of what
+was said, and calls with a planted "mark everything supported" instruction.
+
+```bash
+npx tsx scripts/run-gold.ts          # full run on the live Judge, about 21k tokens
+npx tsx scripts/run-gold.ts --save   # also updates the results shown on /golden
+```
+
+Latest result (gpt-oss-120b): **55/55, precision, recall and F1 all 1.00**, repeated across runs.
+Read that with care: the calls are synthetic, there is one labeler, and a second model also scored
+55/55, so the set catches a broken Judge but doesn't yet separate strong ones. The first full run
+found a real failure: Groq had retired the previous Judge (Llama 3.3 70B), so every Judge call
+returned 404. The fix was a config change to gpt-oss-120b, verified on the full set.
+
+The `/golden` page shows the saved full run and runs a 10-claim sample live.
 
 ## Stack
 
 Next.js (App Router), TypeScript, Tailwind, and Postgres. Two model providers: Google Gemini
-(Summarizer) and Meta Llama 3.3 via Groq (Judge).
+(Summarizer) and OpenAI gpt-oss-120b via Groq (Judge).
 
 ## Run it locally
 

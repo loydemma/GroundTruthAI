@@ -1,6 +1,6 @@
 import { GroqClient } from "@/lib/model/client";
 import { judgeClaims } from "@/lib/pipeline/judge";
-import { GOLDEN_SET } from "@/lib/golden/dataset";
+import { LIVE_SAMPLE } from "@/lib/golden/dataset";
 import { evaluateGolden } from "@/lib/golden/evaluate";
 import { checkRateLimit, tooManyRequests } from "@/lib/rateLimit";
 import { modelErrorResponse } from "@/lib/model/errors";
@@ -14,15 +14,16 @@ export async function GET(req: Request) {
   try {
     // The Judge under test is the independent Groq model (not the Gemini Summarizer).
     const judge = new GroqClient();
-    // Judge the whole labeled set in one call to stay within the free-tier rate limit.
+    // Judge the small live sample in one call. The full set runs offline
+    // (scripts/run-gold.ts): it is too big for one call under the free-tier token limit.
     const { judged } = await judgeClaims(
       judge,
-      GOLDEN_SET.map((item) => ({
+      LIVE_SAMPLE.map((item) => ({
         claim: { text: item.claimText, type: item.type },
         transcript: item.transcript,
       }))
     );
-    return Response.json(evaluateGolden(judged));
+    return Response.json(evaluateGolden(judged, LIVE_SAMPLE));
   } catch (e) {
     console.error("golden failed", e);
     return modelErrorResponse(e);

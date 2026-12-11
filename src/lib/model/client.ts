@@ -14,7 +14,7 @@ export interface ModelClient {
 // The Summarizer (drafts the call summary) and the Judge (checks it) are
 // deliberately DIFFERENT models so the Judge is independent of the work it grades.
 export const MODEL_NAME = process.env.MODEL_NAME ?? "gemini-2.5-flash";
-export const JUDGE_MODEL_NAME = process.env.JUDGE_MODEL_NAME ?? "llama-3.3-70b-versatile";
+export const JUDGE_MODEL_NAME = process.env.JUDGE_MODEL_NAME ?? "openai/gpt-oss-120b";
 
 export class GeminiClient implements ModelClient {
   private ai: GoogleGenAI;

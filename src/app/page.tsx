@@ -253,8 +253,8 @@ export default function Home() {
             <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-fg-muted)]">
               The <span className="font-semibold text-[var(--color-fg)]">Summarizer</span>{" "}
               (Google&apos;s Gemini) drafted this. A different, independent model, the{" "}
-              <span className="font-semibold text-[var(--color-fg)]">Judge</span> (Meta&apos;s Llama
-              3.3, via Groq), now checks every line against the call. Two models on purpose: an AI
+              <span className="font-semibold text-[var(--color-fg)]">Judge</span> (OpenAI&apos;s open-weight
+              gpt-oss-120b, via Groq), now checks every line against the call. Two models on purpose: an AI
               grading its own work shares its own blind spots, so a separate model does the checking.
             </p>
           </Collapsible>

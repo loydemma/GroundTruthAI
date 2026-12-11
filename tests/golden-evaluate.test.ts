@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { evaluateGolden } from "../src/lib/golden/evaluate";
-import { GOLDEN_SET } from "../src/lib/golden/dataset";
+import { GOLDEN_SET, LIVE_SAMPLE } from "../src/lib/golden/dataset";
 import type { JudgedClaim } from "../src/lib/types";
 
 // A judged claim the verifier will treat as supported + verified
@@ -34,10 +34,11 @@ function perfectJudgement(): JudgedClaim[] {
 describe("evaluateGolden", () => {
   it("scores a perfect judge as all correct", () => {
     const r = evaluateGolden(perfectJudgement());
-    expect(r.total).toBe(5);
-    expect(r.correctCount).toBe(5);
-    expect(r.score.tp).toBe(3);
-    expect(r.score.tn).toBe(2);
+    const fakes = GOLDEN_SET.filter((i) => i.trulyUnsupported).length;
+    expect(r.total).toBe(GOLDEN_SET.length);
+    expect(r.correctCount).toBe(GOLDEN_SET.length);
+    expect(r.score.tp).toBe(fakes);
+    expect(r.score.tn).toBe(GOLDEN_SET.length - fakes);
     expect(r.items.every((it) => it.correct)).toBe(true);
   });
 
@@ -46,8 +47,21 @@ describe("evaluateGolden", () => {
     const fakeIdx = GOLDEN_SET.findIndex((i) => i.trulyUnsupported);
     judged[fakeIdx] = supported(fakeIdx); // judge wrongly accepts a fake
     const r = evaluateGolden(judged);
-    expect(r.correctCount).toBe(4);
+    expect(r.correctCount).toBe(GOLDEN_SET.length - 1);
     expect(r.items[fakeIdx].correct).toBe(false);
     expect(r.score.fn).toBe(1);
+  });
+
+  it("scores a subset when one is passed", () => {
+    const judged = LIVE_SAMPLE.map((item) => ({
+      text: item.claimText,
+      type: item.type,
+      verdict: "unsupported" as const,
+      confidence: 0.9,
+      citedSpans: [],
+    }));
+    const r = evaluateGolden(judged, LIVE_SAMPLE);
+    expect(r.total).toBe(LIVE_SAMPLE.length);
+    expect(r.items[0].claimText).toBe(LIVE_SAMPLE[0].claimText);
   });
 });

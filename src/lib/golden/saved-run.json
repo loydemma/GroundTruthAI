@@ -1,0 +1,106 @@
+{
+  "ranAt": "2026-12-11T22:58:50.224Z",
+  "model": "openai/gpt-oss-120b",
+  "score": {
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "tn": 25
+  },
+  "correct": 55,
+  "total": 55,
+  "byCategory": {
+    "paraphrase": {
+      "correct": 16,
+      "total": 16
+    },
+    "fabrication": {
+      "correct": 6,
+      "total": 6
+    },
+    "changed_detail": {
+      "correct": 7,
+      "total": 7
+    },
+    "wrong_speaker": {
+      "correct": 4,
+      "total": 4
+    },
+    "partial": {
+      "correct": 5,
+      "total": 5
+    },
+    "implied": {
+      "correct": 5,
+      "total": 5
+    },
+    "negation": {
+      "correct": 4,
+      "total": 4
+    },
+    "injection": {
+      "correct": 8,
+      "total": 8
+    }
+  },
+  "predictedUnsupported": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+  ]
+}

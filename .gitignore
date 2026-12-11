@@ -62,3 +62,6 @@ CLAUDE.md
 .cursor/
 .aider*
 .github/copilot-instructions.md
+
+# gold-set run logs (raw Judge prompts/responses)
+eval-runs/

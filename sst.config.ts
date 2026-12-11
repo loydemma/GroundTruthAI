@@ -14,7 +14,7 @@ export default $config({
     // Required server secrets — deploy fails loudly if unset (`sst secret set <Name> <value>`).
     const databaseUrl = new sst.Secret('DatabaseUrl')
     const googleApiKey = new sst.Secret('GoogleApiKey') // Summarizer (Gemini)
-    const groqApiKey = new sst.Secret('GroqApiKey') // Judge (Llama 3.3 via Groq)
+    const groqApiKey = new sst.Secret('GroqApiKey') // Judge (OpenAI gpt-oss-120b via Groq)
     // Optional password gate (see README "Password gate"). Empty default → gate is
     // dormant / site fully public. Set it to lock the site, clear it to unlock:
     //   sst secret set SitePassword "<pw>" --stage production   # lock
@@ -30,7 +30,7 @@ export default $config({
         SITE_PASSWORD: sitePassword.value,
         // Model names are config, not secrets — change here to swap models in prod.
         MODEL_NAME: 'gemini-2.5-flash',
-        JUDGE_MODEL_NAME: 'llama-3.3-70b-versatile',
+        JUDGE_MODEL_NAME: 'openai/gpt-oss-120b',
       },
     })
   },
